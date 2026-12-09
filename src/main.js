@@ -245,3 +245,9 @@
     });
   }
 })();
+
+/* 求人票のページの「印刷する」ボタン */
+(function () {
+  var b = document.querySelector('[data-print]');
+  if (b) b.addEventListener('click', function () { window.print(); });
+})();

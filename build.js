@@ -374,13 +374,14 @@ ${bottomBar || ''}
 `;
 }
 
-function bottomBarHtml(t, applyHref, disabled) {
+function bottomBarHtml(t, applyHref, disabled, termsHref) {
   const m = S.messengers || {};
+  const terms = termsHref ? `<a class="bb__terms" href="${esc(termsHref)}">${ruby(t.job.termsShort)}</a>` : '';
   const line = has(m.line) ? `<a class="bb__line" href="${esc(m.line)}" target="_blank" rel="noopener">LINE</a>` : '';
   const btn = disabled
     ? `<span class="bb__apply is-off" aria-disabled="true">${ruby(t.job.applyClosed)}</span>`
     : `<a class="bb__apply" href="${esc(applyHref)}">${ruby(t.job.apply)}</a>`;
-  return `<div class="bb" data-bb>${btn}${line}</div>`;
+  return `<div class="bb" data-bb>${terms}${btn}${line}</div>`;
 }
 
 /* ================================================================== *
@@ -424,10 +425,11 @@ function card(c, lang) {
   if (v.accept.inJapan) tags.push(`<span class="tag tag--jp">${ruby(t.card.inJapan)}</span>`);
   if (v.accept.overseas) tags.push(`<span class="tag">${ruby(t.card.overseas)}</span>`);
   if (v.videoId) tags.push(`<span class="tag tag--video">${ruby(t.card.video)}</span>`);
-  return `<a class="card" href="${esc(v.href)}" data-card
+  return `<div class="cardbox" data-card
    data-region="${esc(v.pref.region)}" data-pref="${esc(v.loc.prefecture || '')}" data-field="${esc(v.job.field || '')}"
    data-visas="${esc((c.visas || []).join(','))}" data-cats="${esc(catsOf(c).join(','))}" data-jp="${JP_RANK[v.jp] || 0}"
    data-injapan="${v.accept.inJapan ? 1 : 0}" data-overseas="${v.accept.overseas ? 1 : 0}" data-from="${esc(from)}">
+<a class="card" href="${esc(v.href)}">
   <div class="card__top">
     ${c.sample ? `<span class="badge badge--sample">${ruby(t.card.sample)}</span>` : ''}
     ${c.selecting ? `<span class="badge">${ruby(t.card.selecting)}</span>` : ''}
@@ -444,7 +446,9 @@ function card(c, lang) {
   </dl>
   <p class="card__tags">${v.catsLabel.map(x => `<span class="tag tag--cat">${ruby(x)}</span>`).join('')}${tags.join('')}</p>
   <span class="card__more">${ruby(t.card.more)}</span>
-</a>`;
+</a>
+<a class="card__terms" href="c/${esc(c.id)}-terms.html">${ruby(t.card.terms)}</a>
+</div>`;
 }
 
 /* ================================================================== *
@@ -691,6 +695,132 @@ function highlights(c, lang) {
     </div>`;
 }
 
+/* 求人票（募集の条件の表）。求人ページの中と、求人票だけのページ（c/<id>-terms.html）の両方で使います */
+function termsSection(c, lang, v, cls) {
+  const t = v.t, tm = v.tm, h = tm.housing || {};
+  const okng = b => (typeof b === 'boolean' ? ruby(b ? t.terms.ok : t.terms.ng) : '');
+  return `<section class="${cls}" id="terms">
+  <div class="wrap narrow">
+    <h2 class="h2">${ruby(t.job.sec.terms)}</h2>
+
+    <h3 class="h3">${ruby(t.terms.group.basic)}</h3>
+    <table class="tbl"><tbody>
+      ${row(t.terms.openings, has(tm.openings) ? `${esc(tm.openings)}${ruby(t.terms.people)}` : '')}
+      ${row(t.terms.employment, ruby(tr(tm.employment, lang)))}
+      ${row(t.terms.contract, ruby(tr(tm.contract, lang)))}
+      ${row(t.terms.probation, ruby(tr(tm.probation, lang)))}
+      ${row(t.terms.visas, v.visasLabel.map(ruby).join('<br>'))}
+      ${row(t.terms.acceptInJapan, okng(v.accept.inJapan) + (has(tr(v.accept.inJapanNote, lang)) ? `<br><small>${ruby(tr(v.accept.inJapanNote, lang))}</small>` : ''))}
+      ${row(t.terms.acceptOverseas, okng(v.accept.overseas) + (has(tr(v.accept.overseasNote, lang)) ? `<br><small>${ruby(tr(v.accept.overseasNote, lang))}</small>` : ''))}
+    </tbody></table>
+
+    <h3 class="h3">${ruby(t.terms.group.pay)}</h3>
+    <table class="tbl"><tbody>
+      ${row(t.terms.salary, ruby(v.salary))}
+      ${row(t.terms.allowances, multi(tr(tm.allowances, lang)))}
+      ${row(t.terms.takeHome, multi(tr(tm.takeHome, lang)))}
+      ${row(t.terms.bonus, ruby(tr(tm.bonus, lang)))}
+      ${row(t.terms.payment, ruby(tr(tm.payment, lang)))}
+      ${row(t.terms.insurance, ruby(tr(tm.insurance, lang)))}
+    </tbody></table>
+
+    <h3 class="h3">${ruby(t.terms.group.time)}</h3>
+    <table class="tbl"><tbody>
+      ${row(t.terms.hours, multi(tr(tm.hours, lang)))}
+      ${row(t.terms.nightShift, ruby(tr(tm.nightShift, lang)))}
+      ${row(t.terms.holidays, ruby(tr(tm.holidays, lang)))}
+      ${row(t.terms.leave, multi(tr(tm.leave, lang)))}
+      ${row(t.terms.annualHolidays, has(tm.annualHolidays) ? `${esc(tm.annualHolidays)}${lang === 'ja' ? ruby(t.terms.days) : ' ' + esc(t.terms.days)}` : '')}
+      ${row(t.terms.overtime, ruby(tr(tm.overtime, lang)))}
+    </tbody></table>
+
+    <h3 class="h3">${ruby(t.terms.group.house)}</h3>
+    <table class="tbl"><tbody>
+      ${row(t.terms.housing, typeof h.available === "boolean" ? ruby(h.available ? (tr(h.detail, lang) || t.terms.yes) : t.terms.no) : "")}
+      ${row(t.terms.rent, ruby(tr(h.rent, lang)))}
+      ${row(t.terms.housingAllowance, ruby(tr(h.allowance, lang)))}
+      ${row(t.terms.utilities, ruby(tr(h.utilities, lang)))}
+      ${row(t.terms.parking, ruby(tr(h.parking, lang)))}
+      ${row(t.terms.furniture, ruby(tr(h.furniture, lang)))}
+      ${row(t.terms.initialCost, ruby(tr(h.initialCost, lang)))}
+      ${row(t.terms.commute, ruby(tr(h.commute, lang)))}
+    </tbody></table>
+
+    <h3 class="h3">${ruby(t.terms.group.skill)}</h3>
+    <table class="tbl"><tbody>
+      ${(() => { const jp = tr(tm.japaneseText, lang) || v.jpLabel;
+        /* 日本語の試験のレベルは目安。会話ができれば採用されることもある、という全社共通の注記を添えます */
+        return row(t.terms.japanese, has(jp) ? `${ruby(jp)}${tm.japanese && tm.japanese !== 'none' ? `<br><small>${ruby(t.terms.japaneseNote)}</small>` : ''}` : ''); })()}
+      ${row(t.terms.requirements, multi(tr(tm.requirements, lang)))}
+    </tbody></table>
+
+    <h3 class="h3">${ruby(t.terms.group.support)}</h3>
+    <table class="tbl"><tbody>
+      ${row(t.terms.support, ruby(tr(tm.support, lang)))}
+      ${row(t.terms.benefits, multi(tr(tm.benefits, lang)))}
+      ${row(t.terms.consultLanguages, ruby(tr(tm.consultLanguages, lang)))}
+    </tbody></table>
+
+    <h3 class="h3">${ruby(t.terms.group.scope)}</h3>
+    <table class="tbl"><tbody>
+      ${row(t.terms.changeScope, multi(tr(tm.changeScope, lang)))}
+      ${row(t.terms.transfer, ruby(tr(tm.transfer, lang)))}
+    </tbody></table>
+
+    <h3 class="h3">${ruby(t.terms.group.dates)}</h3>
+    <table class="tbl"><tbody>
+      ${row(t.terms.posted, ruby(fmtDate(c.postedAt, lang)))}
+      ${row(t.terms.updated, ruby(fmtDate(c.updatedAt || c.postedAt, lang)))}
+      ${row(t.terms.deadline, ruby(has(c.deadline) ? fmtDate(c.deadline, lang) : t.terms.noDeadline))}
+    </tbody></table>
+  </div>
+</section>`;
+}
+
+/* 求人票だけのページ。写真や動画を飛ばして、条件だけをすぐ見たい人・印刷したい人のため */
+function pageTerms(c, lang) {
+  const v = view(c, lang), t = v.t;
+  const rel = langDir(lang) + `c/${c.id}-terms.html`;
+  const applyHref = `../apply.html?c=${encodeURIComponent(c.id)}`;
+  const off = c.closed || c.sample;
+  const applyBtn = off
+    ? `<span class="btn is-off" aria-disabled="true">${ruby(c.closed ? t.job.applyClosed : t.job.apply)}</span>`
+    : `<a class="btn" href="${esc(applyHref)}" data-apply>${ruby(t.job.apply)}</a>`;
+  const body = `
+${c.closed ? `<div class="closed" role="status"><div class="wrap"><p class="closed__t">${ruby(t.job.closedTitle)}</p><p>${ruby(t.job.closedBody)}</p></div></div>` : ''}
+${c.sample ? `<div class="samplebar"><div class="wrap">${ruby(t.job.sampleNote)}</div></div>` : ''}
+<article class="job tpage" data-job="${esc(c.id)}">
+<section class="tpage__head">
+  <div class="wrap narrow">
+    <p class="tpage__eyebrow">${ruby(t.job.sec.terms)}</p>
+    <h1 class="tpage__name">${ruby(v.name)}</h1>
+    <p class="tpage__job">${ruby(v.title)}${v.fieldLabel ? `（${ruby(v.fieldLabel)}）` : ''}</p>
+    <p class="tpage__place">${ruby(v.place)}</p>
+    <div class="tpage__tools">
+      <a class="btn btn--ghost" href="${esc(c.id)}.html">${ruby(t.job.termsBack)}</a>
+      <button type="button" class="btn btn--ghost" data-print>${ruby(t.job.print)}</button>
+    </div>
+  </div>
+</section>
+${termsSection(c, lang, v, 'sec tpage__body')}
+<section class="sec sec--cta tpage__cta">
+  <div class="wrap narrow">
+    <div class="jhead__act">${applyBtn}${contactButtons(t)}</div>
+    <p><a href="${esc(c.id)}.html">${ruby(t.job.termsBack)} →</a></p>
+  </div>
+</section>
+</article>`;
+  const bodyClean = body.replace(/<h3 class="h3">(?:(?!<\/h3>)[\s\S])*<\/h3>\s*<table class="tbl"><tbody>\s*<\/tbody><\/table>/g, '');
+  return layout({
+    lang, rel, altRel: `c/${c.id}-terms.html`, pageKey: 'company',
+    title: `${plain(t.job.sec.terms)}｜${plain(v.name)}｜${plain(v.title)}`,
+    desc: [plain(v.fieldLabel), v.visasLabel.map(plain).join('・'), plain(v.place), plain(v.salary)].filter(has).join('｜'),
+    body: bodyClean, ogType: 'article',
+    robots: '<meta name="robots" content="noindex,follow">',
+    bottomBar: bottomBarHtml(t, applyHref, off)
+  });
+}
+
 function pageCompany(c, lang) {
   const v = view(c, lang), t = v.t, tm = v.tm, comp = v.comp, loc = v.loc;
   const rel = langDir(lang) + v.href;
@@ -786,6 +916,7 @@ ${c.sample ? `<div class="samplebar"><div class="wrap">${ruby(t.job.sampleNote)}
       ${v.catsLabel.map(x => `<span class="tag tag--cat">${ruby(x)}</span>`).join('')}
     </p>
     ${v.salary ? `<p class="jhead__pay">${ruby(v.salary)}</p>` : ''}
+    <p class="tbtn-row"><a class="tbtn" href="${esc(c.id)}-terms.html"><span>${ruby(t.job.termsBtn)}</span><small>${ruby(t.job.termsBtnSub)}</small></a></p>
     ${highlights(c, lang)}
     ${c.selecting ? `<p class="note">${ruby(t.job.selectingNote)}</p>` : ''}
     <div class="jhead__act">${applyBtn}${contactButtons(t)}</div>
@@ -854,82 +985,7 @@ ${has(tr(c.imuraComment, lang)) ? `<section class="sec sec--gray">
   </div>
 </section>
 
-<section class="sec sec--gray" id="terms">
-  <div class="wrap narrow">
-    <h2 class="h2">${ruby(t.job.sec.terms)}</h2>
-
-    <h3 class="h3">${ruby(t.terms.group.basic)}</h3>
-    <table class="tbl"><tbody>
-      ${row(t.terms.openings, has(tm.openings) ? `${esc(tm.openings)}${ruby(t.terms.people)}` : '')}
-      ${row(t.terms.employment, ruby(tr(tm.employment, lang)))}
-      ${row(t.terms.contract, ruby(tr(tm.contract, lang)))}
-      ${row(t.terms.probation, ruby(tr(tm.probation, lang)))}
-      ${row(t.terms.visas, v.visasLabel.map(ruby).join('<br>'))}
-      ${row(t.terms.acceptInJapan, okng(v.accept.inJapan) + (has(tr(v.accept.inJapanNote, lang)) ? `<br><small>${ruby(tr(v.accept.inJapanNote, lang))}</small>` : ''))}
-      ${row(t.terms.acceptOverseas, okng(v.accept.overseas) + (has(tr(v.accept.overseasNote, lang)) ? `<br><small>${ruby(tr(v.accept.overseasNote, lang))}</small>` : ''))}
-    </tbody></table>
-
-    <h3 class="h3">${ruby(t.terms.group.pay)}</h3>
-    <table class="tbl"><tbody>
-      ${row(t.terms.salary, ruby(v.salary))}
-      ${row(t.terms.allowances, multi(tr(tm.allowances, lang)))}
-      ${row(t.terms.takeHome, multi(tr(tm.takeHome, lang)))}
-      ${row(t.terms.bonus, ruby(tr(tm.bonus, lang)))}
-      ${row(t.terms.payment, ruby(tr(tm.payment, lang)))}
-      ${row(t.terms.insurance, ruby(tr(tm.insurance, lang)))}
-    </tbody></table>
-
-    <h3 class="h3">${ruby(t.terms.group.time)}</h3>
-    <table class="tbl"><tbody>
-      ${row(t.terms.hours, multi(tr(tm.hours, lang)))}
-      ${row(t.terms.nightShift, ruby(tr(tm.nightShift, lang)))}
-      ${row(t.terms.holidays, ruby(tr(tm.holidays, lang)))}
-      ${row(t.terms.leave, multi(tr(tm.leave, lang)))}
-      ${row(t.terms.annualHolidays, has(tm.annualHolidays) ? `${esc(tm.annualHolidays)}${lang === 'ja' ? ruby(t.terms.days) : ' ' + esc(t.terms.days)}` : '')}
-      ${row(t.terms.overtime, ruby(tr(tm.overtime, lang)))}
-    </tbody></table>
-
-    <h3 class="h3">${ruby(t.terms.group.house)}</h3>
-    <table class="tbl"><tbody>
-      ${row(t.terms.housing, typeof h.available === "boolean" ? ruby(h.available ? (tr(h.detail, lang) || t.terms.yes) : t.terms.no) : "")}
-      ${row(t.terms.rent, ruby(tr(h.rent, lang)))}
-      ${row(t.terms.housingAllowance, ruby(tr(h.allowance, lang)))}
-      ${row(t.terms.utilities, ruby(tr(h.utilities, lang)))}
-      ${row(t.terms.parking, ruby(tr(h.parking, lang)))}
-      ${row(t.terms.furniture, ruby(tr(h.furniture, lang)))}
-      ${row(t.terms.initialCost, ruby(tr(h.initialCost, lang)))}
-      ${row(t.terms.commute, ruby(tr(h.commute, lang)))}
-    </tbody></table>
-
-    <h3 class="h3">${ruby(t.terms.group.skill)}</h3>
-    <table class="tbl"><tbody>
-      ${(() => { const jp = tr(tm.japaneseText, lang) || v.jpLabel;
-        /* 日本語の試験のレベルは目安。会話ができれば採用されることもある、という全社共通の注記を添えます */
-        return row(t.terms.japanese, has(jp) ? `${ruby(jp)}${tm.japanese && tm.japanese !== 'none' ? `<br><small>${ruby(t.terms.japaneseNote)}</small>` : ''}` : ''); })()}
-      ${row(t.terms.requirements, multi(tr(tm.requirements, lang)))}
-    </tbody></table>
-
-    <h3 class="h3">${ruby(t.terms.group.support)}</h3>
-    <table class="tbl"><tbody>
-      ${row(t.terms.support, ruby(tr(tm.support, lang)))}
-      ${row(t.terms.benefits, multi(tr(tm.benefits, lang)))}
-      ${row(t.terms.consultLanguages, ruby(tr(tm.consultLanguages, lang)))}
-    </tbody></table>
-
-    <h3 class="h3">${ruby(t.terms.group.scope)}</h3>
-    <table class="tbl"><tbody>
-      ${row(t.terms.changeScope, multi(tr(tm.changeScope, lang)))}
-      ${row(t.terms.transfer, ruby(tr(tm.transfer, lang)))}
-    </tbody></table>
-
-    <h3 class="h3">${ruby(t.terms.group.dates)}</h3>
-    <table class="tbl"><tbody>
-      ${row(t.terms.posted, ruby(fmtDate(c.postedAt, lang)))}
-      ${row(t.terms.updated, ruby(fmtDate(c.updatedAt || c.postedAt, lang)))}
-      ${row(t.terms.deadline, ruby(has(c.deadline) ? fmtDate(c.deadline, lang) : t.terms.noDeadline))}
-    </tbody></table>
-  </div>
-</section>
+${termsSection(c, lang, v, 'sec sec--gray')}
 
 ${v.accept.inJapan ? `<section class="sec" id="in-japan">
   <div class="wrap narrow">
@@ -986,7 +1042,7 @@ ${shareBox(t, shareUrl, `${plain(v.name)}｜${plain(v.title)}`)}`;
     ogImage: photo ? `${SITE}assets/companies/${c.id}/${photo}` : '',
     jsonld: jobPostingLd(c, lang, v, url),
     robots: robotsMeta(c),
-    bottomBar: bottomBarHtml(t, applyHref, off)
+    bottomBar: bottomBarHtml(t, applyHref, off, `${c.id}-terms.html`)
   });
 }
 
@@ -1117,6 +1173,7 @@ function main() {
     write(langDir(lang) + 'flow.html', pageFlow(lang));
     write(langDir(lang) + 'apply.html', pageApply(lang));
     for (const c of PUBLISHED) write(langDir(lang) + `c/${c.id}.html`, pageCompany(c, lang));
+    for (const c of PUBLISHED) write(langDir(lang) + `c/${c.id}-terms.html`, pageTerms(c, lang));
   }
 
   /* 見つからないページ */

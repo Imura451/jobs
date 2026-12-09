@@ -349,3 +349,36 @@ select:focus,input:focus,textarea:focus{outline:3px solid var(--red);outline-off
 .hl__list li{margin:0;padding:10px 12px;background:var(--gray);border-radius:8px}
 .hl__list b{display:block;font-size:18px;line-height:1.5}
 .hl__list span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+/* 求人票へのボタン（求人ページの上） */
+.tbtn-row{margin:14px 0 0}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:12px 14px;border:2px solid var(--red);border-radius:8px;background:#fff;color:var(--red);font-weight:700;font-size:17px;text-decoration:none;text-align:center;line-height:1.5}
+.tbtn small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.tbtn:hover{background:var(--red);color:#fff}
+.tbtn:hover small{color:#fff}
+/* 一覧のカード：カードの下に「求人票を見る」 */
+.cardbox{display:flex;flex-direction:column}
+.cardbox[hidden]{display:none}
+.cardbox .card{flex:1;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.card__terms{display:block;text-align:center;padding:10px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--gray);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.card__terms:hover{background:var(--red);color:#fff}
+/* 求人票だけのページ */
+.tpage__head{padding:20px 0 4px}
+.tpage__eyebrow{display:inline-block;margin:0 0 6px;padding:2px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:700}
+.tpage__name{font-size:24px;margin:0}
+.tpage__job{margin:4px 0 0;font-weight:700}
+.tpage__place{margin:2px 0 0;color:var(--muted)}
+.tpage__tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tpage__tools .btn{flex:1 1 200px;font-size:15px}
+.tpage__body .h2{display:none}
+@media print{
+  .hd,.ft,.bb,.skip,.tpage__tools,.tpage__cta,.share{display:none!important}
+  body{font-size:11pt}
+  .tpage__head{padding-top:0}
+  .sec{padding:8px 0}
+  .tbl{page-break-inside:auto}
+  .tbl tr{page-break-inside:avoid}
+  rt{font-size:.45em}
+}
+.bb__terms{flex:none;display:flex;align-items:center;justify-content:center;width:86px;background:#fff;color:var(--red);border:2px solid var(--red);font-weight:700;border-radius:8px;text-decoration:none;font-size:15px}
+.tbtn-row{margin:10px 0 4px}

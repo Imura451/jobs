@@ -3,22 +3,23 @@
   "htmlLang": "en",
   "label": "English",
   "short": "EN",
-
   "siteName": "Jobs in Japan for foreign workers | Gaikokujin Connect",
   "siteNamePlain": "Jobs in Japan for foreign workers | Gaikokujin Connect",
   "brandSub": "Jobs",
   "furigana": "",
   "metaDesc": "Job listings for foreign workers who want to work in Japan. Whether you already live in Japan and want to change jobs, or you plan to come from abroad, consultation is free. Watch interviews with each company's president.",
-
-  "nav": { "jobs": "Jobs", "flow": "Changing jobs", "apply": "Contact us", "bank": "Talent bank" },
-
+  "nav": {
+    "jobs": "Jobs",
+    "flow": "Changing jobs",
+    "apply": "Contact us",
+    "bank": "Talent bank"
+  },
   "free": {
     "title": "Consultation and introductions are free",
     "body": "We never charge you any fee.",
     "secretTitle": "Your current employer will not know",
     "secretBody": "We never tell your current company that you contacted us."
   },
-
   "home": {
     "title": "For you who want to work in Japan",
     "lead": "We introduce companies that are hiring foreign workers. Watch the president talk about the company before you decide.",
@@ -42,7 +43,6 @@
     "flowBody": "A step-by-step guide from consultation to your first day.",
     "flowBtn": "See the steps"
   },
-
   "filter": {
     "title": "Search by conditions",
     "open": "Show conditions",
@@ -62,7 +62,6 @@
     "inJapanOk": "People living in Japan can apply",
     "hits": "jobs"
   },
-
   "card": {
     "salary": "Salary",
     "housing": "Housing",
@@ -74,9 +73,9 @@
     "overseas": "OK from abroad",
     "selecting": "Selection in progress",
     "sample": "Sample",
-    "more": "See details"
+    "more": "See details",
+    "terms": "See the job details"
   },
-
   "job": {
     "closedTitle": "This position is closed",
     "closedBody": "Applications are no longer accepted. Please look at other open positions.",
@@ -103,14 +102,23 @@
     "noVideo": "The interview video is being prepared.",
     "website": "Company website",
     "youtube": "Company YouTube channel",
-    "mapOpen": "Open in a map app"
+    "mapOpen": "Open in a map app",
+    "termsBtn": "See the job details",
+    "termsBtnSub": "All the conditions on one page. You can print it",
+    "termsBack": "Back to the job page with photos and videos",
+    "print": "Print",
+    "termsShort": "Details"
   },
-
   "terms": {
     "group": {
-      "basic": "Position", "pay": "Pay", "time": "Hours and days off", "house": "Housing",
-      "skill": "Japanese and qualifications", "support": "Support after you join",
-      "scope": "Scope of changes", "dates": "Dates"
+      "basic": "Position",
+      "pay": "Pay",
+      "time": "Hours and days off",
+      "house": "Housing",
+      "skill": "Japanese and qualifications",
+      "support": "Support after you join",
+      "scope": "Scope of changes",
+      "dates": "Dates"
     },
     "businessLabel": "Business",
     "employees": "Employees",
@@ -180,16 +188,19 @@
     "possible": "Available",
     "impossible": "Not available"
   },
-
   "share": {
     "free": "Feel free to share this page with friends and family.",
     "copy": "Copy URL",
     "copied": "Copied",
     "zaloHint": "URL copied. Please paste it in Zalo."
   },
-
-  "contactBtns": { "title": "Message us directly", "line": "LINE", "messenger": "Messenger", "zalo": "Zalo", "whatsapp": "WhatsApp" },
-
+  "contactBtns": {
+    "title": "Message us directly",
+    "line": "LINE",
+    "messenger": "Messenger",
+    "zalo": "Zalo",
+    "whatsapp": "WhatsApp"
+  },
   "apply": {
     "title": "Apply / Contact",
     "lead": "Fill in the form and send it. Minoru Imura or our staff will contact you.",
@@ -222,18 +233,35 @@
     "privacy": "We use your information only to contact you and introduce jobs. We never tell your current company.",
     "orMessage": "You can also contact us on a messaging app"
   },
-
   "flow": {
     "draft": "DRAFT (waiting for Imura's check). The explanation of the rules will be checked before publishing.",
     "title": "How to change jobs in Japan",
     "lead": "These are the steps for foreign residents in Japan who move to another company. Ask us anytime if anything is unclear.",
     "steps": [
-      { "t": "Consultation", "d": "We ask about your visa, your job and your Japanese. It is free. We never tell your current company." },
-      { "t": "Interview", "d": "You have an interview with the company. Online interviews are possible." },
-      { "t": "Job offer", "d": "The company decides to hire you. Check the working conditions carefully." },
-      { "t": "Apply to change your visa", "d": "Documents are submitted to the Immigration Services Agency. The company or a support organization helps you." },
-      { "t": "Permission", "d": "Immigration gives permission. This can take some time." },
-      { "t": "Start work", "d": "You start working at the new company." }
+      {
+        "t": "Consultation",
+        "d": "We ask about your visa, your job and your Japanese. It is free. We never tell your current company."
+      },
+      {
+        "t": "Interview",
+        "d": "You have an interview with the company. Online interviews are possible."
+      },
+      {
+        "t": "Job offer",
+        "d": "The company decides to hire you. Check the working conditions carefully."
+      },
+      {
+        "t": "Apply to change your visa",
+        "d": "Documents are submitted to the Immigration Services Agency. The company or a support organization helps you."
+      },
+      {
+        "t": "Permission",
+        "d": "Immigration gives permission. This can take some time."
+      },
+      {
+        "t": "Start work",
+        "d": "You start working at the new company."
+      }
     ],
     "notesTitle": "Things to be careful about",
     "notes": [
@@ -245,36 +273,45 @@
     ],
     "cta": "Ask about changing jobs"
   },
-
   "foot": {
     "operator": "Operated by",
     "noFee": "We never charge job seekers any fee.",
     "bank": "Talent bank (for companies)",
     "site": "Gaikokujin Connect website"
   },
-
   "fields": {
-    "介護": "Nursing care", "ビルクリーニング": "Building cleaning", "工業製品製造業": "Industrial products manufacturing",
-    "建設": "Construction", "造船・舶用工業": "Shipbuilding and marine industry", "自動車整備": "Automobile repair",
-    "航空": "Aviation", "宿泊": "Accommodation", "自動車運送業": "Automobile transportation", "鉄道": "Railway",
-    "農業": "Agriculture", "漁業": "Fishery", "飲食料品製造業": "Food and beverage manufacturing",
-    "外食業": "Food service", "林業": "Forestry", "木材産業": "Wood industry"
+    "介護": "Nursing care",
+    "ビルクリーニング": "Building cleaning",
+    "工業製品製造業": "Industrial products manufacturing",
+    "建設": "Construction",
+    "造船・舶用工業": "Shipbuilding and marine industry",
+    "自動車整備": "Automobile repair",
+    "航空": "Aviation",
+    "宿泊": "Accommodation",
+    "自動車運送業": "Automobile transportation",
+    "鉄道": "Railway",
+    "農業": "Agriculture",
+    "漁業": "Fishery",
+    "飲食料品製造業": "Food and beverage manufacturing",
+    "外食業": "Food service",
+    "林業": "Forestry",
+    "木材産業": "Wood industry"
   },
   "visas": {
-      "技能実習": "Technical Intern Training",
-      "育成就労": "Employment for Skill Development",
-      "特定技能1号": "Specified Skilled Worker (i)",
-      "特定技能2号": "Specified Skilled Worker (ii)",
-      "技人国": "Engineer / Specialist in Humanities / International Services (work visa)"
+    "技能実習": "Technical Intern Training",
+    "育成就労": "Employment for Skill Development",
+    "特定技能1号": "Specified Skilled Worker (i)",
+    "特定技能2号": "Specified Skilled Worker (ii)",
+    "技人国": "Engineer / Specialist in Humanities / International Services (work visa)"
   },
   "cats": {
-      "title": "Search by visa type",
-      "all": "All visa types",
-      "jinou": "Technical Intern Training",
-      "ikusei": "Employment for Skill Development",
-      "tokutei": "Specified Skilled Worker",
-      "gijinkoku": "Work visa",
-      "gijinkokuSub": "Engineer / Specialist in Humanities / International Services"
+    "title": "Search by visa type",
+    "all": "All visa types",
+    "jinou": "Technical Intern Training",
+    "ikusei": "Employment for Skill Development",
+    "tokutei": "Specified Skilled Worker",
+    "gijinkoku": "Work visa",
+    "gijinkokuSub": "Engineer / Specialist in Humanities / International Services"
   },
   "statuses": {
     "特定技能1号": "Specified Skilled Worker (i)",
@@ -288,13 +325,33 @@
     "家族滞在": "Dependent",
     "その他": "Other"
   },
-  "jpLevels": { "none": "Not required", "N5": "N5", "JFT": "JFT-Basic (about N4)", "N4": "N4", "N3": "N3", "N2": "N2", "N1": "N1" },
+  "jpLevels": {
+    "none": "Not required",
+    "N5": "N5",
+    "JFT": "JFT-Basic (about N4)",
+    "N4": "N4",
+    "N3": "N3",
+    "N2": "N2",
+    "N1": "N1"
+  },
   "jpNeed": "or higher",
   "regions": {
-    "hokkaido": "Hokkaido", "tohoku": "Tohoku", "kanto": "Kanto", "chubu": "Chubu",
-    "kinki": "Kinki", "chugoku": "Chugoku", "shikoku": "Shikoku", "kyushu": "Kyushu / Okinawa"
+    "hokkaido": "Hokkaido",
+    "tohoku": "Tohoku",
+    "kanto": "Kanto",
+    "chubu": "Chubu",
+    "kinki": "Kinki",
+    "chugoku": "Chugoku",
+    "shikoku": "Shikoku",
+    "kyushu": "Kyushu / Okinawa"
   },
-  "interviewMethods": { "対面": "In person", "オンライン": "Online" },
+  "interviewMethods": {
+    "対面": "In person",
+    "オンライン": "Online"
+  },
   "abroad": "Outside Japan",
-  "house": {"eyebrow": "Where you will live", "swipe": "← Swipe to see more photos →"}
+  "house": {
+    "eyebrow": "Where you will live",
+    "swipe": "← Swipe to see more photos →"
+  }
 }

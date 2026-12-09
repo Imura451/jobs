@@ -447,7 +447,6 @@ function card(c, lang) {
   <p class="card__tags">${v.catsLabel.map(x => `<span class="tag tag--cat">${ruby(x)}</span>`).join('')}${tags.join('')}</p>
   <span class="card__more">${ruby(t.card.more)}</span>
 </a>
-<a class="card__terms" href="c/${esc(c.id)}-terms.html">${ruby(t.card.terms)}</a>
 </div>`;
 }
 

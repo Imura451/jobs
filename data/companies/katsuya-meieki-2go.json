@@ -1,10 +1,10 @@
 {
-  "_メモ": "2026-10-27 作成。特定技能2号の求人。給料と控除は井村さんから（月給310,000・社保16,200・厚年29,300・雇保1,500・所得税6,500・手取256,500）。動画・社宅・時間・休日などは1号の求人票と同じとして載せた（会社に要確認）。手当の内訳は2号では未確認のため載せない",
+  "_メモ": "2026-10-27 作成。特定技能2号の求人。給料と控除は井村さんから（月給310,000・社保16,200・厚年29,300・雇保1,500・所得税6,500・手取256,500）。動画・社宅・時間・休日などは1号の求人票と同じとして載せた（会社に要確認）。手当の内訳は2号では未確認のため載せない。2026-12-13 会社からの連絡で給料を改定（月給310,000→320,000、手取266,100）。パート・アルバイト（時給1,300・交通費500/日・シフト希望制）を features で掲載。残業手当・住宅手当の内訳が改定後も同じかは会社に要確認",
   "id": "katsuya-meieki-2go",
   "published": true,
   "status": "募集中",
   "postedAt": "2026-10-27",
-  "updatedAt": "2026-10-27",
+  "updatedAt": "2026-12-13",
   "deadline": "",
   "company": {
     "name": {
@@ -262,6 +262,68 @@
       "en": ""
     }
   },
+  "highlights": {
+    "title": {
+      "ja": "給料{きゅうりょう}が 上{あ}がりました",
+      "en": "The pay has gone up"
+    },
+    "items": [
+      {
+        "big": {
+          "ja": "月給{げっきゅう} 320,000円{えん}",
+          "en": "320,000 yen a month"
+        },
+        "small": {
+          "ja": "前{まえ}は 310,000円{えん}でした",
+          "en": "It was 310,000 yen before"
+        }
+      },
+      {
+        "big": {
+          "ja": "手取{てど}り 約{やく} 266,100円{えん}",
+          "en": "Take-home pay: about 266,100 yen"
+        },
+        "small": {
+          "ja": "社会保険料{しゃかいほけんりょう}と 所得税{しょとくぜい}を 引{ひ}いた 金額{きんがく}です。家賃{やちん}は ここから 払{はら}います",
+          "en": "After social insurance and income tax. You pay your rent from this"
+        }
+      }
+    ]
+  },
+  "features": [
+    {
+      "eyebrow": {
+        "ja": "パート・アルバイト",
+        "en": "Part-time"
+      },
+      "title": {
+        "ja": "パート・アルバイトも 募集{ぼしゅう}しています",
+        "en": "We are also hiring part-time staff"
+      },
+      "points": [
+        {
+          "ja": "時給{じきゅう} 1,300円{えん}",
+          "en": "1,300 yen an hour"
+        },
+        {
+          "ja": "交通費{こうつうひ}：1日{にち} 500円{えん}",
+          "en": "Transportation: 500 yen a day"
+        },
+        {
+          "ja": "シフトは 希望{きぼう}を 出{だ}せます",
+          "en": "You can request your shifts"
+        },
+        {
+          "ja": "働{はたら}く 時間{じかん}は 相談{そうだん}できます",
+          "en": "Working hours can be discussed"
+        }
+      ],
+      "note": {
+        "ja": "在留資格{ざいりゅうしかく}によって、アルバイトが できるか、何時間{なんじかん}まで 働{はたら}けるかが ちがいます。最新{さいしん}の 要件{ようけん}は 出入国在留管理庁{しゅつにゅうこくざいりゅうかんりちょう}で 確{たし}かめてください。分{わ}からないときは、相談{そうだん}してください。",
+        "en": "Whether you can work part-time, and for how many hours, depends on your visa status. Please check the latest requirements with the Immigration Services Agency. If you are not sure, please ask us."
+      }
+    }
+  ],
   "terms": {
     "openings": null,
     "employment": {
@@ -277,15 +339,15 @@
       "en": "None"
     },
     "salaryType": "月給",
-    "salaryMin": 310000,
-    "salaryMax": 310000,
+    "salaryMin": 320000,
+    "salaryMax": 320000,
     "allowances": {
       "ja": "",
       "en": ""
     },
     "takeHome": {
-      "ja": "約{やく} 256,500円{えん}\n310,000円{えん}から、健康保険{けんこうほけん} 16,200円{えん}・厚生年金{こうせいねんきん} 29,300円{えん}・雇用保険{こようほけん} 1,500円{えん}・所得税{しょとくぜい} 6,500円{えん}（合計{ごうけい} 53,500円{えん}）を 引{ひ}いた 金額{きんがく}です。家賃{やちん}（水道{すいどう}・電気{でんき}・ガス代{だい}を 含{ふく}む）は、ここから 払{はら}います。",
-      "en": "About 256,500 yen\nThis is 310,000 yen minus health insurance 16,200 yen, pension 29,300 yen, employment insurance 1,500 yen and income tax 6,500 yen (53,500 yen in total). You pay your rent (including utilities) from this."
+      "ja": "約{やく} 266,100円{えん}\n320,000円{えん}から、健康保険{けんこうほけん} 16,200円{えん}・厚生年金{こうせいねんきん} 29,300円{えん}・雇用保険{こようほけん} 1,600円{えん}・所得税{しょとくぜい} 6,800円{えん}（合計{ごうけい} 53,900円{えん}）を 引{ひ}いた 金額{きんがく}です。家賃{やちん}（水道{すいどう}・電気{でんき}・ガス代{だい}を 含{ふく}む）は、ここから 払{はら}います。",
+      "en": "About 266,100 yen\nThis is 320,000 yen minus health insurance 16,200 yen, pension 29,300 yen, employment insurance 1,600 yen and income tax 6,800 yen (53,900 yen in total). You pay your rent (including utilities) from this."
     },
     "bonus": {
       "ja": "昇給{しょうきゅう}：年{ねん}1回{かい}／ボーナス：年{ねん}1回{かい}（会社{かいしゃ}の 業績{ぎょうせき}による）",

@@ -915,7 +915,7 @@ ${c.sample ? `<div class="samplebar"><div class="wrap">${ruby(t.job.sampleNote)}
       ${v.catsLabel.map(x => `<span class="tag tag--cat">${ruby(x)}</span>`).join('')}
     </p>
     ${v.salary ? `<p class="jhead__pay">${ruby(v.salary)}</p>` : ''}
-    <p class="tbtn-row"><a class="tbtn" href="${esc(c.id)}-terms.html"><span>${ruby(t.job.termsBtn)}</span><small>${ruby(t.job.termsBtnSub)}</small></a></p>
+    ${c.termsPending ? '' : `<p class="tbtn-row"><a class="tbtn" href="${esc(c.id)}-terms.html"><span>${ruby(t.job.termsBtn)}</span><small>${ruby(t.job.termsBtnSub)}</small></a></p>`}
     ${highlights(c, lang)}
     ${c.selecting ? `<p class="note">${ruby(t.job.selectingNote)}</p>` : ''}
     <div class="jhead__act">${applyBtn}${contactButtons(t)}</div>
@@ -1041,7 +1041,7 @@ ${shareBox(t, shareUrl, `${plain(v.name)}｜${plain(v.title)}`)}`;
     ogImage: photo ? `${SITE}assets/companies/${c.id}/${photo}` : '',
     jsonld: jobPostingLd(c, lang, v, url),
     robots: robotsMeta(c),
-    bottomBar: bottomBarHtml(t, applyHref, off, `${c.id}-terms.html`)
+    bottomBar: bottomBarHtml(t, applyHref, off, c.termsPending ? '' : `${c.id}-terms.html`)
   });
 }
 
@@ -1172,7 +1172,8 @@ function main() {
     write(langDir(lang) + 'flow.html', pageFlow(lang));
     write(langDir(lang) + 'apply.html', pageApply(lang));
     for (const c of PUBLISHED) write(langDir(lang) + `c/${c.id}.html`, pageCompany(c, lang));
-    for (const c of PUBLISHED) write(langDir(lang) + `c/${c.id}-terms.html`, pageTerms(c, lang));
+    /* termsPending：会社の求人票をまだもらっていない求人は、求人票だけのページを作らず、ボタンも出しません */
+    for (const c of PUBLISHED) if (!c.termsPending) write(langDir(lang) + `c/${c.id}-terms.html`, pageTerms(c, lang));
   }
 
   /* 見つからないページ */

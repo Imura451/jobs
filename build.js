@@ -1149,10 +1149,21 @@ function pageApply(lang) {
 /* ================================================================== *
  * 9. 書き出し
  * ================================================================== */
+/* 英語ページ：日本語設定のブラウザ（Chromeなど）が、英語を機械翻訳で日本語に戻すのを防ぎます。
+   日本語ページがあるためです。ベトナム語など、ほかの言語への翻訳はこれまでどおり使えます。
+   会社名や屋号、代表の名前は、どの言語でも訳されないようにします。 */
+const NO_JA_TRANSLATE = `<script>if(/^ja/i.test(navigator.language||'')){document.documentElement.setAttribute('translate','no');var m=document.createElement('meta');m.name='google';m.content='notranslate';document.head.appendChild(m)}</script>`;
+function keepEnglish(html) {
+  const skip = /(<(script|style|title|textarea|option|svg)\b[\s\S]*?<\/\2>|<!--[\s\S]*?-->|<[^>]*>)|(Gaikokujin Connect|MINOBORDO CO\.,LTD|Minoru Imura|Imura)/g;
+  return html
+    .replace(skip, (m, tag, _n, name) => (name ? `<bdi class="notranslate" translate="no">${name}</bdi>` : m))
+    .replace(/(<meta name="viewport"[^>]*>)/, (m) => m + '\n' + NO_JA_TRANSLATE);
+}
+
 function write(rel, html) {
   const f = path.join(DOCS, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, html, 'utf8');
+  fs.writeFileSync(f, rel.startsWith('en/') ? keepEnglish(html) : html, 'utf8');
 }
 
 function main() {
